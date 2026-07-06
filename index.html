@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AdoptShift | Software Productivity Gains</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "inverse-primary": "#bcc7d8",
+                      "surface-container-high": "#eae7e8",
+                      "surface-container-lowest": "#ffffff",
+                      "surface-dim": "#dcd9da",
+                      "secondary-fixed-dim": "#c3c6ce",
+                      "on-primary-fixed-variant": "#3d4856",
+                      "on-primary": "#ffffff",
+                      "surface-bright": "#fbf9fa",
+                      "inverse-on-surface": "#f3f0f1",
+                      "on-surface": "#1b1b1d",
+                      "on-secondary-fixed-variant": "#43474d",
+                      "outline-variant": "#c5c6cc",
+                      "secondary-container": "#dfe2ea",
+                      "primary-fixed-dim": "#bcc7d8",
+                      "outline": "#75777c",
+                      "error": "#ba1a1a",
+                      "on-secondary-fixed": "#181c21",
+                      "inverse-surface": "#303031",
+                      "surface-variant": "#e4e2e3",
+                      "tertiary-container": "#362613",
+                      "secondary-fixed": "#dfe2ea",
+                      "on-secondary": "#ffffff",
+                      "on-primary-container": "#8691a1",
+                      "primary-container": "#1f2a37",
+                      "on-surface-variant": "#44474c",
+                      "on-tertiary": "#ffffff",
+                      "surface": "#fbf9fa",
+                      "on-error-container": "#93000a",
+                      "surface-container-highest": "#e4e2e3",
+                      "tertiary-fixed-dim": "#ddc2a6",
+                      "surface-tint": "#545f6e",
+                      "on-background": "#1b1b1d",
+                      "surface-container-low": "#f6f3f4",
+                      "error-container": "#ffdad6",
+                      "background": "#fbf9fa",
+                      "surface-container": "#f0edee",
+                      "tertiary-fixed": "#fadec1",
+                      "on-tertiary-fixed": "#271907",
+                      "on-secondary-container": "#61656b",
+                      "on-tertiary-fixed-variant": "#56432e",
+                      "on-primary-fixed": "#111c29",
+                      "on-error": "#ffffff",
+                      "primary-fixed": "#d8e3f5",
+                      "secondary": "#5b5f65",
+                      "primary": "#0a1622",
+                      "tertiary": "#1f1203",
+                      "on-tertiary-container": "#a48c73",
+                      "brand-emerald": "#10B981",
+                      "brand-slate": "#1F2A37"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "base": "4px",
+                      "stack-lg": "32px",
+                      "stack-md": "16px",
+                      "stack-sm": "8px",
+                      "margin-desktop": "32px",
+                      "margin-mobile": "16px",
+                      "container-max": "1280px",
+                      "gutter": "24px"
+              },
+              "fontFamily": {
+                      "headline-lg-mobile": ["Inter"],
+                      "label-md": ["Inter"],
+                      "headline-md": ["Inter"],
+                      "body-lg": ["Inter"],
+                      "body-md": ["Inter"],
+                      "display": ["Inter"],
+                      "headline-lg": ["Inter"],
+                      "label-sm": ["Inter"]
+              },
+              "fontSize": {
+                      "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                      "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                      "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                      "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                      "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "display": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                      "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            vertical-align: middle;
+        }
+        .pill-button {
+            border-radius: 9999px;
+            transition: all 0.3s ease;
+        }
+        .pill-button:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.2);
+        }
+        .bento-card {
+            background: white;
+            border: 1px solid #E5E7EB;
+            border-radius: 0.75rem;
+            padding: 32px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .bento-card:hover {
+            transform: scale(1.02);
+            box-shadow: 0 10px 30px -10px rgba(0,0,0,0.05);
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md selection:bg-brand-emerald selection:text-white">
+<!-- Section 1: Navigation Bar -->
+<nav class="fixed top-0 w-full z-50 bg-surface dark:bg-surface-container border-b border-outline-variant dark:border-outline shadow-sm">
+<div class="flex justify-between items-center h-16 px-margin-desktop max-w-container-max mx-auto">
+<div class="flex items-center gap-stack-md">
+<img alt="AdoptShift Logo" class="h-8 w-auto" src="https://lh3.googleusercontent.com/aida/AP1WRLtB40ZZSnSZSWEVd48n2IEDENSVNnBXKQbnkCkOxWnt9EMBSrK8maiAFtOeSUwo6j38vIQ5HVUdEYuszBdvw6datXsGlglnziV73Gtw9pSjHpUvqdRaLoOBfSvAyPPMJtAMpZtb522_uawQ5ztp02-4MWry1oOlqEHjUW3LszOcxLNrcEzygEgTabUcNmRjCBF-baVoJpIiqJQs1t2XNLrb14zhmSQbV6ryyGjGBRhRHtgnWOk5noQrv6aY"/>
+<span class="font-headline-md text-headline-md font-bold text-primary dark:text-inverse-primary">AdoptShift</span>
+</div>
+<div class="hidden md:flex items-center gap-10">
+<a class="font-body-md text-body-md text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors" href="#problem">Problem</a>
+<a class="font-body-md text-body-md text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors" href="#solution">Solution</a>
+<a class="font-body-md text-body-md text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors" href="#why-us">Why Us</a>
+</div>
+<button class="pill-button bg-brand-emerald text-white px-6 py-2.5 font-label-md text-label-md hover:opacity-90">
+                Get Your Rollout Plan
+            </button>
+</div>
+</nav>
+<!-- Section 2: Hero -->
+<section class="pt-32 pb-24 bg-brand-slate relative overflow-hidden">
+<div class="max-w-container-max mx-auto px-margin-desktop grid grid-cols-1 lg:grid-cols-2 gap-12 items-center relative z-10">
+<div class="space-y-8">
+<h1 class="font-display text-display text-white leading-tight">
+                    Turn Software Licenses into Productivity Gains.
+                </h1>
+<p class="font-body-lg text-body-lg text-white/80 max-w-xl">
+                    We bridge the gap between your new tech and your team's daily efficiency. Stop paying for tools your employees aren't actually using.
+                </p>
+<div class="space-y-4">
+<button class="pill-button bg-brand-emerald text-white px-8 py-4 font-headline-md text-headline-md shadow-lg">
+                        Get Your Software Rollout Plan
+                    </button>
+<p class="font-label-sm text-label-sm text-white/60">
+                        Enter your email to receive a free rollout strategy template.
+                    </p>
+</div>
+</div>
+<div class="relative">
+<!-- Isometric Illustration Placeholder -->
+<img alt="Isometric team productivity workflow" class="w-full h-auto drop-shadow-2xl rounded-xl" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBdG3VqPfVg7wUnJstz4olp3ICJXIBZ_rCr3ep9yqHe8GOJ_dyz9ln4lg5LtcdIZG_TOTDwKlXyEl6g7VvcHeOOL9sSH9i8qJR9vLXU5Z4FPqvYO48_0SnzsWLe-T_l05td0hj1DDYZZ8FCMv_fary02GTZ0dYrXnKaQNZjxAmW7fZsaQUU_CTC2VoYdELpkVHnHVLZ2op8AUIj_fR-mXOGfEmQ8UdhDszEjRjWbf85QcrRVId2bNi_ZUoX84n69yicWipsEi-nTD2p"/>
+</div>
+</div>
+<!-- Subtle Background Pattern -->
+<div class="absolute inset-0 opacity-10 pointer-events-none" style="background-image: radial-gradient(#ffffff 1px, transparent 1px); background-size: 40px 40px;"></div>
+</section>
+<!-- Section 3: The Problem -->
+<section class="py-stack-lg bg-background" id="problem">
+<div class="max-w-container-max mx-auto px-margin-desktop">
+<div class="mb-16 text-center">
+<h2 class="font-headline-lg text-headline-lg text-brand-slate mb-4">Is your new software gathering dust?</h2>
+<div class="h-1 w-24 bg-brand-emerald mx-auto"></div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<!-- Card 1 -->
+<div class="bento-card">
+<div class="w-12 h-12 bg-surface-container flex items-center justify-center rounded-lg mb-6">
+<span class="material-symbols-outlined text-brand-slate" style="font-variation-settings: 'FILL' 1;">payments</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-brand-slate mb-3">Wasted Investment</h3>
+<p class="text-on-surface-variant font-body-md leading-relaxed">
+                        Subscription fees stack up while feature adoption stays low. Most companies only use 30% of their software capabilities.
+                    </p>
+</div>
+<!-- Card 2 -->
+<div class="bento-card">
+<div class="w-12 h-12 bg-surface-container flex items-center justify-center rounded-lg mb-6">
+<span class="material-symbols-outlined text-brand-slate" style="font-variation-settings: 'FILL' 1;">group_off</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-brand-slate mb-3">Employee Resistance</h3>
+<p class="text-on-surface-variant font-body-md leading-relaxed">
+                        Teams stick to old workflows because "it's easier." Without proper onboarding, friction turns into resentment.
+                    </p>
+</div>
+<!-- Card 3 -->
+<div class="bento-card">
+<div class="w-12 h-12 bg-surface-container flex items-center justify-center rounded-lg mb-6">
+<span class="material-symbols-outlined text-brand-slate" style="font-variation-settings: 'FILL' 1;">trending_down</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-brand-slate mb-3">Productivity Drops</h3>
+<p class="text-on-surface-variant font-body-md leading-relaxed">
+                        The learning curve often causes more damage than the solution fixes. We help you skip the valley of despair.
+                    </p>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 4: Features & Solution -->
+<section class="py-stack-lg bg-white border-y border-outline-variant" id="solution">
+<div class="max-w-container-max mx-auto px-margin-desktop">
+<div class="bg-brand-slate text-white p-12 rounded-xl mb-24 relative overflow-hidden shadow-2xl">
+<div class="relative z-10 max-w-3xl">
+<h2 class="font-headline-lg text-headline-lg mb-4">The Solution</h2>
+<p class="font-body-lg text-body-lg text-white/90 leading-relaxed">
+                        "We transform high-friction software rollouts into seamless team transitions that drive actual business growth."
+                    </p>
+</div>
+<div class="absolute right-0 bottom-0 opacity-10 translate-x-1/4 translate-y-1/4">
+<span class="material-symbols-outlined" style="font-size: 240px;">auto_awesome</span>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter" id="why-us">
+<div class="group border-l-4 border-brand-emerald pl-8 py-4 transition-all hover:bg-surface-container-low">
+<h4 class="font-headline-md text-headline-md text-brand-slate mb-2">Customized Training</h4>
+<p class="text-on-surface-variant">Onboarding paths built for your team’s specific roles and existing skills.</p>
+</div>
+<div class="group border-l-4 border-brand-emerald pl-8 py-4 transition-all hover:bg-surface-container-low">
+<h4 class="font-headline-md text-headline-md text-brand-slate mb-2">Adoption Health-Checks</h4>
+<p class="text-on-surface-variant">Ongoing audits to identify where users are getting stuck in the new system.</p>
+</div>
+<div class="group border-l-4 border-brand-emerald pl-8 py-4 transition-all hover:bg-surface-container-low">
+<h4 class="font-headline-md text-headline-md text-brand-slate mb-2">ROI Reporting</h4>
+<p class="text-on-surface-variant">Concrete data showing how new software translates into time and money saved.</p>
+</div>
+<div class="group border-l-4 border-brand-emerald pl-8 py-4 transition-all hover:bg-surface-container-low">
+<h4 class="font-headline-md text-headline-md text-brand-slate mb-2">Change Management Coaching</h4>
+<p class="text-on-surface-variant">Empowering leaders to champion tools and manage cultural shifts efficiently.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 5: Credibility -->
+<section class="py-stack-lg bg-brand-slate text-white">
+<div class="max-w-container-max mx-auto px-margin-desktop">
+<div class="flex flex-wrap justify-center gap-12 opacity-50 grayscale mb-20">
+<!-- Placeholder Company Logos -->
+<div class="flex items-center gap-2"><span class="material-symbols-outlined text-4xl">corporate_fare</span> <span class="font-bold">GLOBALCORP</span></div>
+<div class="flex items-center gap-2"><span class="material-symbols-outlined text-4xl">factory</span> <span class="font-bold">INFRASYNC</span></div>
+<div class="flex items-center gap-2"><span class="material-symbols-outlined text-4xl">rocket_launch</span> <span class="font-bold">TECHSCALE</span></div>
+<div class="flex items-center gap-2"><span class="material-symbols-outlined text-4xl">account_balance</span> <span class="font-bold">FINVAULT</span></div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+<div class="space-y-6">
+<div class="flex text-brand-emerald">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="italic text-white/80 font-body-md">"AdoptShift cut our Salesforce onboarding time in half. Our sales team actually looks forward to using the CRM now."</p>
+<div>
+<p class="font-label-md">Sarah Jenkins</p>
+<p class="text-sm text-white/50">COO at TechScale</p>
+</div>
+</div>
+<div class="space-y-6">
+<div class="flex text-brand-emerald">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="italic text-white/80 font-body-md">"The ROI reports finally gave us the clarity we needed to justify our SaaS spend to the board. Essential service."</p>
+<div>
+<p class="font-label-md">Mark Thompson</p>
+<p class="text-sm text-white/50">Director of IT, GlobalCorp</p>
+</div>
+</div>
+<div class="space-y-6">
+<div class="flex text-brand-emerald">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="italic text-white/80 font-body-md">"Change is hard, but AdoptShift made it structured. Their coaching reduced team resistance by 70% in three months."</p>
+<div>
+<p class="font-label-md">Elena Rodriguez</p>
+<p class="text-sm text-white/50">VP of People, InfraSync</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 6: Final CTA -->
+<section class="py-24 bg-background">
+<div class="max-w-[600px] mx-auto px-margin-mobile text-center">
+<h2 class="font-headline-lg text-headline-lg text-brand-slate mb-4">Ready to start your rollout?</h2>
+<p class="text-on-surface-variant mb-8">Get a customized strategy template and stop wasting license fees today.</p>
+<form class="flex flex-col sm:flex-row gap-stack-sm" id="cta-form" onsubmit="handleCtaSubmit(event)">
+<input class="flex-grow rounded-lg border-2 border-brand-slate px-4 py-3 focus:ring-2 focus:ring-brand-emerald focus:border-brand-emerald outline-none" placeholder="Enter your work email" required="" type="email"/>
+<button class="pill-button bg-brand-emerald text-white px-8 py-3 font-label-md whitespace-nowrap" id="submit-btn" type="submit">
+                    Send My Plan
+                </button>
+</form>
+<div class="hidden mt-4 text-brand-emerald font-semibold animate-pulse flex items-center justify-center gap-2" id="success-msg">
+<span class="material-symbols-outlined">check_circle</span> Plan Requested! Check your inbox soon.
+            </div>
+</div>
+</section>
+<!-- Section 7: Footer -->
+<footer class="bg-brand-slate text-white/60 py-16">
+<div class="max-w-container-max mx-auto px-margin-desktop flex flex-col md:flex-row justify-between items-center gap-stack-md">
+<div class="flex flex-col items-center md:items-start gap-stack-sm">
+<div class="flex items-center gap-2 text-white">
+<img alt="AdoptShift Logo" class="h-6 w-auto brightness-200" src="https://lh3.googleusercontent.com/aida/AP1WRLtB40ZZSnSZSWEVd48n2IEDENSVNnBXKQbnkCkOxWnt9EMBSrK8maiAFtOeSUwo6j38vIQ5HVUdEYuszBdvw6datXsGlglnziV73Gtw9pSjHpUvqdRaLoOBfSvAyPPMJtAMpZtb522_uawQ5ztp02-4MWry1oOlqEHjUW3LszOcxLNrcEzygEgTabUcNmRjCBF-baVoJpIiqJQs1t2XNLrb14zhmSQbV6ryyGjGBRhRHtgnWOk5noQrv6aY"/>
+<span class="font-headline-md text-headline-md font-bold">AdoptShift</span>
+</div>
+<p class="font-label-sm text-label-sm">AdoptShift © 2023. All rights reserved.</p>
+</div>
+<div class="flex gap-8 font-label-sm text-label-sm">
+<a class="hover:text-white transition-colors" href="#">Privacy Policy</a>
+<a class="hover:text-white transition-colors" href="#">Terms of Service</a>
+<a class="hover:text-white transition-colors" href="#">Contact Us</a>
+</div>
+</div>
+</footer>
+<script>
+        function handleCtaSubmit(e) {
+            e.preventDefault();
+            const btn = document.getElementById('submit-btn');
+            const success = document.getElementById('success-msg');
+            const form = document.getElementById('cta-form');
+            
+            btn.innerHTML = 'Plan Requested!';
+            btn.classList.remove('bg-brand-emerald');
+            btn.classList.add('bg-on-secondary-container');
+            btn.disabled = true;
+            
+            success.classList.remove('hidden');
+            form.querySelector('input').disabled = true;
+            form.querySelector('input').classList.add('bg-surface-container');
+        }
+
+        // Simple scroll spy or interactive hover effects could go here
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body></html>
